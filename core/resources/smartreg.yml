@@ -1,0 +1,39 @@
+security:
+  adapter: ${SMARTREG_SECURITY_ADAPTER:jwt}
+  jwt:
+    jwtExpireLengthMillis: ${SMARTREG_JWT_EXPIRE_LENGTH:3600000}
+    jwtSecretKey: ${SMARTREG_JWT_SECRET:smartreg}
+
+storage:
+  adapter: ${SMARTREG_STORAGE_ADAPTER:minio}
+  localTempStorage: ${SMARTREG_TEMP_LOCAL_STORAGE:/tmpdata}
+  minio:
+    serviceUrl: ${SMARTREG_MINIO_SERVICE_URL:http://minio}
+    accessKey: ${SMARTREG_MINIO_ACCESS_KEY:smartreg}
+    secretKey: ${SMARTREG_MINIO_SECRET_KEY:smartreg}
+    dataBucketName: ${SMARTREG_MINIO_DATA_BUCKET_NAME:data}
+    workBucketName: ${SMARTREG_MINIO_WORK_BUCKET_NAME:work}
+    archiveBucketName: ${SMARTREG_MINIO_ARCHIVE_BUCKET_NAME:archive}
+    exceptionBucketName: ${SMARTREG_MINIO_EXCEPTION_BUCKET_NAME:exceptions}
+    dqJobBucketName: ${SMARTREG_MINIO_DQ_BUCKET_NAME:profjob}
+    monitorChanges: ${SMARTREG_MINIO_MONITOR_CHANGES:false}
+    storageBucketName: ${SMARTREG_MINIO_OBJECT_STORE:versionstore-dev-smarbl}
+  local:
+    dataPathBase: ${SMARTREG_DATAPATH_BASE:/smartregdata}
+    jobOutputFolder: job
+    masterDataFolder: masterdata
+    globalAdjustmentFolder: glbladjustment
+    dataFolder: data
+  gcp:
+    credentials: ${SMARTREG_GCP_CREDENTIAL_FILE_PATH:unknown}
+    gcpProjectId: ${SMARTREG_GCP_PROJECT_ID:smarbl-dev}
+    dataBucketName: ${SMARTREG_GCS_DATA_BUCKET_NAME:data-demo-smarbl}
+    workBucketName: ${SMARTREG_GCS_WORK_BUCKET_NAME:work-demo-smarbl}
+    archiveBucketName: ${SMARTREG_GCS_ARCHIVE_BUCKET_NAME:archive-demo-smarbl}
+    dqJobBucketName: ${SMARTREG_GCS_DPJOB_BUCKET_NAME:dpjob-demo-smarbl}
+    storageBucketName: ${SMARTREG_GCS_OBJECT_STORE:versionstore-test-smarbl}
+
+services:
+  storageService:
+    host: ${SMARTREG_STORAGE_SERVICE_HOST:storage-service}
+    port: ${SMARTREG_STORAGE_SERVICE_PORT:8092}
