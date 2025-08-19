@@ -1,0 +1,1 @@
+# smartreg-monolith-go
