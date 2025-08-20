@@ -22,12 +22,12 @@ type Security struct {
 
 type Jwt struct {
 	ExpireLengthMillis int    `mapstructure:"jwtExpireLengthMillis"`
-	SecretKey          string `mapstructure:"smartreg"`
+	SecretKey          string `mapstructure:"jwtSecretKey"`
 }
 
 type Storage struct {
 	Adapter          string `mapstructure:"adapter"`
-	LocalTempStorage string `mapstructure:"/tmpdata"`
+	LocalTempStorage string `mapstructure:"localTempStorage"`
 	Minio            Minio  `mapstructure:"minio"`
 	Local            Local  `mapstructure:"local"`
 	Gcp              Gcp    `mapstrucure:"gcp"`

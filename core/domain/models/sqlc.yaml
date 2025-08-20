@@ -19,3 +19,13 @@ sql:
         package: user_profile_info
         out: user_profile_info
         sql_package: pgx/v5
+
+  - name: business_solution
+    engine: postgresql
+    queries: schema/business_solution/query.sql
+    schema: schema/business_solution/schema.sql
+    gen:
+      go:
+        package: business_solution
+        out: business_solution
+        sql_package: pgx/v5

@@ -22,6 +22,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/controller"
+	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/services"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/config"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/logger"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/middleware"
@@ -60,6 +61,9 @@ func main() {
 	})
 	logger.Log.Info("User Service Initialized")
 
+	bussSolutionService := services.NewBusinessSolutionService(pool)
+	logger.Log.Info("Business Solution Service Initialized")
+
 	// initialize gin and api router
 	// add skip paths to disable auth check for certain APIs
 	engine := gin.Default()
@@ -73,6 +77,13 @@ func main() {
 		UserService:        userService,
 	})
 	logger.Log.Infof("Current User Controller Initialized")
+
+	_ = controller.NewBusinessSolutionController(&controller.BusinessSolutionControllerDeps{
+		ApiRouter:          apiRouter,
+		Service:            bussSolutionService,
+		SmartregProperties: smartregProperties,
+	})
+	logger.Log.Infof("Business Solution Controller Initialized")
 
 	engine.Run(":8080")
 }
