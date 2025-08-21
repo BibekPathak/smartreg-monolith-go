@@ -9,3 +9,13 @@ sql:
         package: user_master
         out: user_master
         sql_package: pgx/v5
+  
+  - name: user_profile_info
+    engine: postgresql
+    queries: schema/user_profile_info/query.sql
+    schema: schema/user_profile_info/schema.sql
+    gen:
+      go:
+        package: user_profile_info
+        out: user_profile_info
+        sql_package: pgx/v5
