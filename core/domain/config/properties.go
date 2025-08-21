@@ -4,11 +4,20 @@ type SmartregProperties struct {
 	Security Security `mapstructure:"security"`
 	Storage  Storage  `mapstructure:"storage"`
 	Services Services `mapstructure:"services"`
+	Database Database `mapstructure:"database"`
 }
 
+type SecurityType string
+
+const (
+	JWT   SecurityType = "jwt"
+	OAUTH SecurityType = "oauth"
+	SAML  SecurityType = "saml"
+)
+
 type Security struct {
-	Adapter string `mapstructure:"adapter"`
-	Jwt     Jwt    `mapstructure:"jwt"`
+	Adapter SecurityType `mapstructure:"adapter"`
+	Jwt     Jwt          `mapstructure:"jwt"`
 }
 
 type Jwt struct {
@@ -63,4 +72,12 @@ type Services struct {
 type StorageService struct {
 	Host string `mapstructure:"host"`
 	Port int    `mapstructure:"port"`
+}
+
+type Database struct {
+	Host     string `mapstructure:"host"`
+	Port     int    `mapstructure:"port"`
+	Username string `mapstructure:"username"`
+	Password string `mapstructure:"password"`
+	DbName   string `mapstrucutre:"dbname"`
 }

@@ -37,3 +37,10 @@ services:
   storageService:
     host: ${SMARTREG_STORAGE_SERVICE_HOST:storage-service}
     port: ${SMARTREG_STORAGE_SERVICE_PORT:8092}
+
+database:
+  host: ${SMARTREG_DB_HOST:localhost}
+  port: ${SMARTREG_DB_PORT:55432}
+  username: ${SMARTREG_DB_USERNAME:smartreg}
+  password: ${SMARTREG_DB_PASSWORD:smartreg}
+  dbname: ${SMARTREG_DB_NAME:smartregdb}

@@ -11,6 +11,92 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const countUsers = `-- name: CountUsers :one
+SELECT COUNT(*) FROM user_master
+`
+
+func (q *Queries) CountUsers(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countUsers)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const getAllUsers = `-- name: GetAllUsers :many
+SELECT user_id, user_email, user_password, created_timestamp, last_upd_timestamp, is_active, is_ldap_user, object_uuid, last_login_timestamp FROM user_master
+`
+
+func (q *Queries) GetAllUsers(ctx context.Context) ([]UserMaster, error) {
+	rows, err := q.db.Query(ctx, getAllUsers)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []UserMaster
+	for rows.Next() {
+		var i UserMaster
+		if err := rows.Scan(
+			&i.UserID,
+			&i.UserEmail,
+			&i.UserPassword,
+			&i.CreatedTimestamp,
+			&i.LastUpdTimestamp,
+			&i.IsActive,
+			&i.IsLdapUser,
+			&i.ObjectUuid,
+			&i.LastLoginTimestamp,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getAllUsersPaged = `-- name: GetAllUsersPaged :many
+SELECT user_id, user_email, user_password, created_timestamp, last_upd_timestamp, is_active, is_ldap_user, object_uuid, last_login_timestamp FROM user_master
+ORDER BY user_id
+LIMIT $2::int OFFSET $1::int
+`
+
+type GetAllUsersPagedParams struct {
+	Page int32
+	Size int32
+}
+
+func (q *Queries) GetAllUsersPaged(ctx context.Context, arg GetAllUsersPagedParams) ([]UserMaster, error) {
+	rows, err := q.db.Query(ctx, getAllUsersPaged, arg.Page, arg.Size)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []UserMaster
+	for rows.Next() {
+		var i UserMaster
+		if err := rows.Scan(
+			&i.UserID,
+			&i.UserEmail,
+			&i.UserPassword,
+			&i.CreatedTimestamp,
+			&i.LastUpdTimestamp,
+			&i.IsActive,
+			&i.IsLdapUser,
+			&i.ObjectUuid,
+			&i.LastLoginTimestamp,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getByObjectUUID = `-- name: GetByObjectUUID :one
 SELECT user_id, user_email, user_password, created_timestamp, last_upd_timestamp, is_active, is_ldap_user, object_uuid, last_login_timestamp FROM user_master
 WHERE object_uuid = $1 LIMIT 1
@@ -70,11 +156,11 @@ func (q *Queries) GetObjectUUIDIsNull(ctx context.Context) ([]UserMaster, error)
 
 const getUserByEmail = `-- name: GetUserByEmail :one
 SELECT user_id, user_email, user_password, created_timestamp, last_upd_timestamp, is_active, is_ldap_user, object_uuid, last_login_timestamp FROM user_master
-WHERE user_email = $1 LIMIT 1
+WHERE user_email = $1::text LIMIT 1
 `
 
-func (q *Queries) GetUserByEmail(ctx context.Context, userEmail pgtype.Text) (UserMaster, error) {
-	row := q.db.QueryRow(ctx, getUserByEmail, userEmail)
+func (q *Queries) GetUserByEmail(ctx context.Context, dollar_1 string) (UserMaster, error) {
+	row := q.db.QueryRow(ctx, getUserByEmail, dollar_1)
 	var i UserMaster
 	err := row.Scan(
 		&i.UserID,

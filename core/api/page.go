@@ -1,14 +1,13 @@
-package models
+package api
 
 type Page[T any] struct {
-	Content *T
-	Limit   uint
+	Content []T
 	Size    uint
 	Total   uint
 	Number  uint
 }
 
 type Pageable struct {
-	Limit uint
-	Size  uint
+	Page uint
+	Size uint
 }

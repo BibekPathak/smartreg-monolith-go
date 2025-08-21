@@ -11,6 +11,7 @@ type AuthClaims struct {
 	jwt.RegisteredClaims
 	UserId int    `json:"userId"`
 	Roles  []Role `json:"auth"`
+	Nonce  string `json:"nonce"`
 }
 
 var (

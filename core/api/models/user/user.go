@@ -1,6 +1,7 @@
 package user
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/models/types/user_profile_info_type"
@@ -18,6 +19,10 @@ type User struct {
 	UserName        *string      `json:"userName,omitempty"`
 }
 
+func (u *User) String() string {
+	return fmt.Sprintf("{UserID: %d, UserEmailID: %s, UserPassword: %s, IsActive: %t, IsLdapUser: %t, UserProfileInfo: %s, UserName: %s}", *u.UserID, *u.UserEmailID, *u.UserPassword, u.IsActive, u.IsLdapUser, u.UserProfileInfo, *u.UserName)
+}
+
 type UserProfile struct {
 	UserName     *string `json:"userName,omitempty"`
 	FirstName    *string `json:"firstName,omitempty"`
@@ -25,6 +30,10 @@ type UserProfile struct {
 	MobileNumber *string `json:"mobile,omitempty"`
 	AvatarImage  *string `json:"avatar,omitempty"`
 	TimeZone     *string `json:"timeZone,omitempty"`
+}
+
+func (up *UserProfile) String() string {
+	return fmt.Sprintf("{UserName: %s, FirstName: %s, LastName: %s, MobileNumber: %s, AvatarImage: %s, TimeZone: %s}", *up.UserName, *up.FirstName, *up.LastName, *up.MobileNumber, *up.AvatarImage, *up.TimeZone)
 }
 
 func FromUserDB(userDB *user_master.UserMaster) *User {
@@ -39,7 +48,7 @@ func FromUserDB(userDB *user_master.UserMaster) *User {
 		user.IsActive = false
 	}
 
-	if userDB.IsLdapUser == "" || strings.EqualFold(userDB.IsActive, "Y") {
+	if userDB.IsLdapUser == "" || strings.EqualFold(userDB.IsLdapUser, "Y") {
 		user.IsLdapUser = true
 	} else {
 		user.IsLdapUser = false
@@ -60,7 +69,7 @@ func FromUserDBAndUserProfileDB(userDB *user_master.UserMaster, userProfiles []*
 		user.IsActive = false
 	}
 
-	if userDB.IsLdapUser == "" || strings.EqualFold(userDB.IsActive, "Y") {
+	if userDB.IsLdapUser == "" || strings.EqualFold(userDB.IsLdapUser, "Y") {
 		user.IsLdapUser = true
 	} else {
 		user.IsLdapUser = false

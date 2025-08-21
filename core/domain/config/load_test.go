@@ -30,7 +30,7 @@ func TestDefaultConfigValue(t *testing.T) {
 		t.Error("could not load smartreg properties")
 	}
 
-	expectedSecurityAdapter := "jwt"
+	expectedSecurityAdapter := config.JWT
 
 	if smartregProperties.Security.Adapter != expectedSecurityAdapter {
 		t.Errorf("Expected smartregProperties.Security.Adapter to be equal to %s. Found - %s", expectedSecurityAdapter, smartregProperties.Security.Adapter)
@@ -38,8 +38,8 @@ func TestDefaultConfigValue(t *testing.T) {
 }
 
 func TestConfigEnvVarOverride(t *testing.T) {
-	expectedSecurityAdapter := "saml"
-	os.Setenv("SMARTREG_SECURITY_ADAPTER", expectedSecurityAdapter)
+	expectedSecurityAdapter := config.SAML
+	os.Setenv("SMARTREG_SECURITY_ADAPTER", string(expectedSecurityAdapter))
 
 	smartregProperties, err := config.LoadConfig()
 	if err != nil {
