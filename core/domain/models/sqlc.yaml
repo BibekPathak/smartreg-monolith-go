@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - name: user_master
+    engine: postgresql
+    queries: schema/user_master/query.sql
+    schema: schema/user_master/schema.sql
+    gen:
+      go:
+        package: user_master
+        out: user_master
+        sql_package: pgx/v5
