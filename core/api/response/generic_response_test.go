@@ -14,12 +14,10 @@ func TestGenericResponse(t *testing.T) {
 	// Test with string data
 	data := "test data"
 	res := response.GenericResponse[string]{
-		Data:       &data,
-		Total:      10,
-		TotalPages: 2,
-		PageNum:    1,
-		Status:     "success",
-		Message:    "Operation completed successfully",
+		Data:    &data,
+		Total:   10,
+		Status:  "success",
+		Message: "Operation completed successfully",
 	}
 
 	if !reflect.DeepEqual(res.Data, &data) {
@@ -27,12 +25,6 @@ func TestGenericResponse(t *testing.T) {
 	}
 	if res.Total != 10 {
 		t.Errorf("Expected Total to be 10, got %d", res.Total)
-	}
-	if res.TotalPages != 2 {
-		t.Errorf("Expected TotalPages to be 2, got %d", res.TotalPages)
-	}
-	if res.PageNum != 1 {
-		t.Errorf("Expected PageNum to be 1, got %d", res.PageNum)
 	}
 	if res.Status != "success" {
 		t.Errorf("Expected Status to be 'success', got %s", res.Status)
@@ -84,12 +76,10 @@ func TestGenericResponse_JSONSerializationWithBussSoln(t *testing.T) {
 	}
 
 	resp := &response.GenericResponse[business_solution.BussSoln]{
-		Status:     "success",
-		Message:    "Fetched successfully",
-		Data:       bussSoln,
-		TotalPages: 1,
-		PageNum:    1,
-		Total:      1,
+		Status:  "success",
+		Message: "Fetched successfully",
+		Data:    bussSoln,
+		Total:   1,
 	}
 
 	data, err := json.Marshal(resp)

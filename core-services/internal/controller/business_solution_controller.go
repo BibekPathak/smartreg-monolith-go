@@ -35,6 +35,19 @@ func NewBusinessSolutionController(deps *BusinessSolutionControllerDeps) *Busine
 	return cu
 }
 
+type GetBusinessSolutionResponse response.GenericResponsePage[business_solution.BussSoln]
+
+// GetBusinessSolutions godoc
+//
+//	@Tags			Business Solution
+//
+//	@Summary		Get Business Solutions
+//	@Description	Get All Business Solutions
+//	@Produce		json
+//	@Success		200	{object}	GetBusinessSolutionResponse	"Get Business Solutions"
+//	@Failure		500	{object}	response.ErrorResponse		"Internal Server Error"
+//
+//	@Router			/api/v1/solution [get]
 func (cu *BusinessSolutionController) GetBusinessSolutions(c *gin.Context) {
 	// Handler logic to get business solutions
 

@@ -1,0 +1,177 @@
+definitions:
+  business_solution.BussSoln:
+    properties:
+      active:
+        type: boolean
+      displaySeq:
+        type: integer
+      groups:
+        items:
+          $ref: '#/definitions/business_solution.BussSolnGrp'
+        type: array
+      readOnlyView:
+        type: string
+      solutionCd:
+        type: string
+      solutionDesc:
+        type: string
+      solutionImage:
+        type: string
+      solutionName:
+        type: string
+    type: object
+  business_solution.BussSolnGrp:
+    properties:
+      displaySeq:
+        type: integer
+      groupCd:
+        type: string
+      groupDesc:
+        type: string
+      groupIcon:
+        type: string
+      groupName:
+        type: string
+      objectUUID:
+        type: string
+      solutionCd:
+        type: string
+      solutionName:
+        type: string
+      subGroups:
+        items:
+          $ref: '#/definitions/github_com_smarbltech_smartreg-monolith-go_core_api_models_business_solution.BussSolnSubGrp'
+        type: array
+    type: object
+  github_com_smarbltech_smartreg-monolith-go_core_api_models_business_solution.BussSolnSubGrp:
+    properties:
+      displaySeq:
+        type: integer
+      groupCd:
+        type: string
+      readOnlyView:
+        type: string
+      solutionCd:
+        type: string
+      subGroupCd:
+        type: string
+      subGroupDesc:
+        type: string
+      subGroupIcon:
+        type: string
+      subGroupName:
+        type: string
+    type: object
+  internal_controller.GetBusinessSolutionResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/business_solution.BussSoln'
+        type: array
+      message:
+        type: string
+      pageNum:
+        type: integer
+      status:
+        type: string
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  login.LoginRequest:
+    properties:
+      apiToken:
+        description: |-
+          API token for authentication (optional)
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      email:
+        description: |-
+          Email address of the user
+          required: true
+          example: user@example.com
+        type: string
+      password:
+        description: |-
+          Password for the user account
+          required: true
+          example: password123
+        type: string
+    type: object
+  response.ErrorResponse:
+    properties:
+      errorCode:
+        type: string
+      errorReason:
+        type: string
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  response.LoginResponse:
+    properties:
+      expiryTime:
+        type: string
+      message:
+        type: string
+      status:
+        type: string
+      token:
+        type: string
+    type: object
+info:
+  contact:
+    email: contact@smarbl.com
+    name: Smarbl Technologies
+    url: https://smarbl.com
+  description: Core Services For Smartreg
+  title: Smartreg Core Services
+  version: "1.0"
+paths:
+  /api/v1/solution:
+    get:
+      description: Get All Business Solutions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Get Business Solutions
+          schema:
+            $ref: '#/definitions/internal_controller.GetBusinessSolutionResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get Business Solutions
+      tags:
+      - Business Solution
+  /api/v1/user/auth:
+    post:
+      description: Login and generate a token
+      parameters:
+      - description: loginRequest object
+        in: body
+        name: loginRequest
+        required: true
+        schema:
+          $ref: '#/definitions/login.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login Success
+          schema:
+            $ref: '#/definitions/response.LoginResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Login
+      tags:
+      - Current User
+swagger: "2.0"
+tags:
+- name: Current User
+- name: Business Solution

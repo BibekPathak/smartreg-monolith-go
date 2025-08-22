@@ -27,7 +27,24 @@ import (
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/logger"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/middleware"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/services/user_service"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+
+	_ "github.com/smarbltech/smartreg-monolith-go/core-services/docs"
 )
+
+//	@title			Smartreg Core Services
+//	@version		1.0
+//
+//	@description	Core Services For Smartreg
+//
+//	@contact.name	Smarbl Technologies
+//	@contact.email	contact@smarbl.com
+//	@contact.url	https://smarbl.com
+//
+//	@tag.name		Current User
+//
+//	@tag.name		Business Solution
 
 func main() {
 	// init logger and config
@@ -44,7 +61,7 @@ func main() {
 	defer cancel()
 	pool, err := pgxpool.New(dbConnCtx, fmt.Sprintf("postgres://%s:%s@%s:%d/%s", databaseProperties.Username, databaseProperties.Password, databaseProperties.Host, databaseProperties.Port, databaseProperties.DbName))
 	if err != nil {
-		logger.Log.Fatal("cannot connect to db:", err)
+		logger.Log.Fatal("cannot connect to db: ", err)
 	}
 	defer pool.Close()
 
@@ -84,6 +101,9 @@ func main() {
 		SmartregProperties: smartregProperties,
 	})
 	logger.Log.Infof("Business Solution Controller Initialized")
+
+	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	logger.Log.Info()
 
 	engine.Run(":8080")
 }

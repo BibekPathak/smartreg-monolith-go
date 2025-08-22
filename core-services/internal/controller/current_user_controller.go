@@ -39,6 +39,20 @@ func NewCurrentUserController(deps *CurrentUserControllerDeps) *CurrentUserContr
 	return cu
 }
 
+// Login godoc
+//
+//	@Tags			Current User
+//
+//	@Summary		Login
+//	@Description	Login and generate a token
+//	@Accepts		json
+//	@Produce		json
+//	@Param			loginRequest	body		login.LoginRequest		true	"loginRequest object"
+//
+//	@Success		200				{object}	response.LoginResponse	"Login Success"
+//	@Failure		500				{object}	response.ErrorResponse	"Internal Server Error"
+//
+//	@Router			/api/v1/user/auth [post]
 func (cu *CurrentUserController) Login(c *gin.Context) {
 	var loginRequest login.LoginRequest
 

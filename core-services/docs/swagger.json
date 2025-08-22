@@ -1,0 +1,261 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Core Services For Smartreg",
+        "title": "Smartreg Core Services",
+        "contact": {
+            "name": "Smarbl Technologies",
+            "url": "https://smarbl.com",
+            "email": "contact@smarbl.com"
+        },
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/v1/solution": {
+            "get": {
+                "description": "Get All Business Solutions",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Business Solution"
+                ],
+                "summary": "Get Business Solutions",
+                "responses": {
+                    "200": {
+                        "description": "Get Business Solutions",
+                        "schema": {
+                            "$ref": "#/definitions/internal_controller.GetBusinessSolutionResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/user/auth": {
+            "post": {
+                "description": "Login and generate a token",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Current User"
+                ],
+                "summary": "Login",
+                "parameters": [
+                    {
+                        "description": "loginRequest object",
+                        "name": "loginRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/login.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Login Success",
+                        "schema": {
+                            "$ref": "#/definitions/response.LoginResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "business_solution.BussSoln": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "displaySeq": {
+                    "type": "integer"
+                },
+                "groups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/business_solution.BussSolnGrp"
+                    }
+                },
+                "readOnlyView": {
+                    "type": "string"
+                },
+                "solutionCd": {
+                    "type": "string"
+                },
+                "solutionDesc": {
+                    "type": "string"
+                },
+                "solutionImage": {
+                    "type": "string"
+                },
+                "solutionName": {
+                    "type": "string"
+                }
+            }
+        },
+        "business_solution.BussSolnGrp": {
+            "type": "object",
+            "properties": {
+                "displaySeq": {
+                    "type": "integer"
+                },
+                "groupCd": {
+                    "type": "string"
+                },
+                "groupDesc": {
+                    "type": "string"
+                },
+                "groupIcon": {
+                    "type": "string"
+                },
+                "groupName": {
+                    "type": "string"
+                },
+                "objectUUID": {
+                    "type": "string"
+                },
+                "solutionCd": {
+                    "type": "string"
+                },
+                "solutionName": {
+                    "type": "string"
+                },
+                "subGroups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_smarbltech_smartreg-monolith-go_core_api_models_business_solution.BussSolnSubGrp"
+                    }
+                }
+            }
+        },
+        "github_com_smarbltech_smartreg-monolith-go_core_api_models_business_solution.BussSolnSubGrp": {
+            "type": "object",
+            "properties": {
+                "displaySeq": {
+                    "type": "integer"
+                },
+                "groupCd": {
+                    "type": "string"
+                },
+                "readOnlyView": {
+                    "type": "string"
+                },
+                "solutionCd": {
+                    "type": "string"
+                },
+                "subGroupCd": {
+                    "type": "string"
+                },
+                "subGroupDesc": {
+                    "type": "string"
+                },
+                "subGroupIcon": {
+                    "type": "string"
+                },
+                "subGroupName": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_controller.GetBusinessSolutionResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/business_solution.BussSoln"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "pageNum": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "login.LoginRequest": {
+            "type": "object",
+            "properties": {
+                "apiToken": {
+                    "description": "API token for authentication (optional)\nexample: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                    "type": "string"
+                },
+                "email": {
+                    "description": "Email address of the user\nrequired: true\nexample: user@example.com",
+                    "type": "string"
+                },
+                "password": {
+                    "description": "Password for the user account\nrequired: true\nexample: password123",
+                    "type": "string"
+                }
+            }
+        },
+        "response.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "errorCode": {
+                    "type": "string"
+                },
+                "errorReason": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.LoginResponse": {
+            "type": "object",
+            "properties": {
+                "expiryTime": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Current User"
+        },
+        {
+            "name": "Business Solution"
+        }
+    ]
+}
