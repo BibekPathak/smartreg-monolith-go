@@ -11,6 +11,39 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const countBusinessSolutionGroups = `-- name: CountBusinessSolutionGroups :one
+SELECT COUNT(*) FROM buss_soln_group
+`
+
+func (q *Queries) CountBusinessSolutionGroups(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countBusinessSolutionGroups)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countBusinessSolutionSubGroups = `-- name: CountBusinessSolutionSubGroups :one
+SELECT COUNT(*) FROM buss_soln_sub_grp
+`
+
+func (q *Queries) CountBusinessSolutionSubGroups(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countBusinessSolutionSubGroups)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countBusinessSolutions = `-- name: CountBusinessSolutions :one
+SELECT COUNT(*) FROM buss_solution
+`
+
+func (q *Queries) CountBusinessSolutions(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countBusinessSolutions)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createBusinessSolution = `-- name: CreateBusinessSolution :one
 INSERT INTO buss_solution (
   solution_cd, solution_name, solution_desc, solution_image, solution_status, display_seq

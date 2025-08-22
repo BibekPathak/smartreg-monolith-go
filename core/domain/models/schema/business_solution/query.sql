@@ -1,3 +1,6 @@
+-- name: CountBusinessSolutions :one
+SELECT COUNT(*) FROM buss_solution;
+
 -- name: GetBusinessSolution :one
 SELECT * FROM buss_solution
 WHERE solution_cd = $1 LIMIT 1;
@@ -34,6 +37,9 @@ DELETE FROM buss_solution
 WHERE solution_cd = $1;
 
 
+-- name: CountBusinessSolutionGroups :one
+SELECT COUNT(*) FROM buss_soln_group;
+
 -- name: GetBusinessSolutionGroup :one
 SELECT * FROM buss_soln_group
 WHERE group_cd = $1 LIMIT 1;   
@@ -64,6 +70,9 @@ WHERE group_cd = $1;
 -- name: DeleteBusinessSolutionGroup :exec
 DELETE FROM buss_soln_group
 WHERE group_cd = $1;
+
+-- name: CountBusinessSolutionSubGroups :one
+SELECT COUNT(*) FROM buss_soln_sub_grp;
 
 -- name: GetBusinessSolutionSubGroup :one
 SELECT * FROM buss_soln_sub_grp

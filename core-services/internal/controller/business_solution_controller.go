@@ -2,23 +2,26 @@ package controller
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/services"
-	"github.com/smarbltech/smartreg-monolith-go/core/api/models/business_solution"
+	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/services/business_solution"
+	"github.com/smarbltech/smartreg-monolith-go/core/api"
+	buss_soln_api "github.com/smarbltech/smartreg-monolith-go/core/api/models/business_solution"
 	"github.com/smarbltech/smartreg-monolith-go/core/api/response"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/config"
+	"github.com/smarbltech/smartreg-monolith-go/core/domain/errors"
 )
 
 type BusinessSolutionController struct {
 	Router             *gin.RouterGroup
-	Service            *services.BusinessSolutionService
+	Service            business_solution.BusinessSolutionService
 	SmartRegProperties *config.SmartregProperties
 }
 
 type BusinessSolutionControllerDeps struct {
 	ApiRouter          *gin.RouterGroup
-	Service            *services.BusinessSolutionService
+	Service            business_solution.BusinessSolutionService
 	SmartregProperties *config.SmartregProperties
 }
 
@@ -35,7 +38,7 @@ func NewBusinessSolutionController(deps *BusinessSolutionControllerDeps) *Busine
 	return cu
 }
 
-type GetBusinessSolutionResponse response.GenericResponsePage[business_solution.BussSoln]
+type GetBusinessSolutionResponse response.GenericResponsePage[buss_soln_api.BussSoln]
 
 // GetBusinessSolutions godoc
 //
@@ -49,31 +52,64 @@ type GetBusinessSolutionResponse response.GenericResponsePage[business_solution.
 //
 //	@Router			/api/v1/solution [get]
 func (cu *BusinessSolutionController) GetBusinessSolutions(c *gin.Context) {
-	// Handler logic to get business solutions
 
-	solutions, err := cu.Service.GetAllBusinessSolutions()
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch business solutions"})
+	page, err := strconv.ParseUint(c.DefaultQuery("page", "1"), 10, 64)
+	if err != nil || page == 0 {
+		c.AbortWithStatusJSON(http.StatusBadRequest, &errors.AppError{
+			Message: "Invalid page number",
+		})
 		return
 	}
-	var resp response.GenericResponsePage[business_solution.BussSoln]
-	if len(solutions) == 0 {
-		resp = response.GenericResponsePage[business_solution.BussSoln]{
-			Status:  "success",
-			Message: "No business solutions found",
-			Data:    nil,
-			Total:   0,
+
+	size, err := strconv.ParseUint(c.DefaultQuery("size", "10"), 10, 64)
+	if err != nil || size == 0 {
+		c.AbortWithStatusJSON(http.StatusBadRequest, &errors.AppError{
+			Message: "Invalid page size",
+		})
+		return
+	}
+
+	pageable := &api.Pageable{
+		Page: uint(page),
+		Size: uint(size),
+	}
+
+	// Handler logic to get business solutions
+	var appErr *errors.AppError
+	totalRecords, appErr := cu.Service.GetBusinessSolutionCount(c.Request.Context())
+	if appErr != nil {
+		statusCode, _ := strconv.Atoi(appErr.ErrorCode)
+		c.AbortWithStatusJSON(statusCode, appErr)
+		return
+	}
+
+	var resp response.GenericResponsePage[buss_soln_api.BussSoln]
+	if totalRecords == 0 {
+		resp = response.GenericResponsePage[buss_soln_api.BussSoln]{
+			Status:     "success",
+			Message:    "No business solutions found",
+			Data:       nil,
+			Total:      0,
+			TotalPages: 0,
 		}
 		c.JSON(http.StatusOK, resp)
 		return
 	} else {
-		resp = response.GenericResponsePage[business_solution.BussSoln]{
+		var totalPages uint = uint(totalRecords) / uint(size)
+		solutions, appErr := cu.Service.GetBusinessSolutionsPaged(c.Request.Context(), pageable)
+		if appErr != nil {
+			statusCode, _ := strconv.Atoi(appErr.ErrorCode)
+			c.AbortWithStatusJSON(statusCode, appErr)
+			return
+		}
+
+		resp = response.GenericResponsePage[buss_soln_api.BussSoln]{
 			Status:     "success",
 			Message:    "Business solutions fetched successfully",
 			Data:       solutions,
-			Total:      int64(len(solutions)),
-			TotalPages: 1, // Assuming no pagination for simplicity
-			PageNum:    1,
+			Total:      uint(len(solutions)),
+			TotalPages: totalPages, // Assuming no pagination for simplicity
+			PageNum:    uint(pageable.Page),
 		}
 		c.JSON(http.StatusOK, resp)
 	}

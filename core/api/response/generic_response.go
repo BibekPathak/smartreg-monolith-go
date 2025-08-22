@@ -10,8 +10,8 @@ type GenericResponse[T any] struct {
 type GenericResponsePage[T any] struct {
 	Status     string `json:"status,omitempty"`
 	Message    string `json:"message,omitempty"`
-	Total      int64  `json:"total,omitempty"`
+	Total      uint   `json:"total,omitempty"`
 	Data       []T    `json:"data,omitempty"`
-	TotalPages int    `json:"totalPages,omitempty"`
-	PageNum    int    `json:"pageNum,omitempty"`
+	TotalPages uint   `json:"totalPages,omitempty"`
+	PageNum    uint   `json:"pageNum,omitempty"`
 }

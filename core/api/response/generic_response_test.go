@@ -154,7 +154,7 @@ func TestGenericResponseList_JSONSerializationWithBussSolnList(t *testing.T) {
 		Data:       bussSolnList,
 		TotalPages: 1,
 		PageNum:    1,
-		Total:      int64(len(bussSolnList)),
+		Total:      uint(len(bussSolnList)),
 	}
 
 	data, err := json.Marshal(responseList)

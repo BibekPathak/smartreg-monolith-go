@@ -22,7 +22,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/controller"
-	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/services"
+	"github.com/smarbltech/smartreg-monolith-go/core-services/internal/services/business_solution"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/config"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/logger"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/middleware"
@@ -78,7 +78,10 @@ func main() {
 	})
 	logger.Log.Info("User Service Initialized")
 
-	bussSolutionService := services.NewBusinessSolutionService(pool)
+	bussSolutionService := business_solution.NewBusinessSolutionService(&business_solution.BusinessSolutionServiceDeps{
+		SmartregProperties: smartregProperties,
+		DB:                 pool,
+	})
 	logger.Log.Info("Business Solution Service Initialized")
 
 	// initialize gin and api router
