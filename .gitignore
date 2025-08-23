@@ -31,3 +31,6 @@ go.sum
 # .idea/
 # .vscode/
 
+# antlr
+.antlr
+
