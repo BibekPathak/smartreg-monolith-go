@@ -44,3 +44,12 @@ database:
   username: ${SMARTREG_DB_USERNAME:smartreg}
   password: ${SMARTREG_DB_PASSWORD:smartreg}
   dbname: ${SMARTREG_DB_NAME:smartregdb}
+
+cacheProperties:
+  host: ${SMARTREG_CACHE_REDIS_HOST:localhost}
+  port: ${SMARTREG_CACHE_REDIS_PORT:56379}
+  enableCache: ${SMARTREG_CACHE_ENABLED:true}
+  defaultTtl: ${SMARTREG_CACHE_REDIS_DEFAULT_TTL:60}
+  longRetentionTime: ${SMARTREG_CACHE_REDIS_LONG_RETENTION_TIME:180}
+  mediumRetentionTime: ${SMARTREG_CACHE_REDIS_MEDIUM_RETENTION_TIME:60}
+  shortRetentionTime: ${SMARTREG_CACHE_REDIS_SHORT_RETENTION_TIME:15}

@@ -5,6 +5,7 @@ type SmartregProperties struct {
 	Storage  Storage  `mapstructure:"storage"`
 	Services Services `mapstructure:"services"`
 	Database Database `mapstructure:"database"`
+	Cache    Cache    `mapstructure:"cacheProperties"`
 }
 
 type SecurityType string
@@ -80,4 +81,14 @@ type Database struct {
 	Username string `mapstructure:"username"`
 	Password string `mapstructure:"password"`
 	DbName   string `mapstrucutre:"dbname"`
+}
+
+type Cache struct {
+	Host                string `mapstructure:"host"`
+	Port                int    `mapstructure:"port"`
+	EnableCache         bool   `mapstructure:"enableCache"`
+	DefaultTtl          int    `mapstructure:"defaultTtl"`
+	LongRetentionTime   int    `mapstructure:"longRetentionTime"`
+	MediumRetentionTime int    `mapstructure:"mediumRetentionTime"`
+	ShortRetentionTime  int    `mapstructure:"shortRetentionTime"`
 }
