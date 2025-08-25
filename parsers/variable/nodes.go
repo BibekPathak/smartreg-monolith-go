@@ -2,6 +2,7 @@ package variable
 
 import (
 	"fmt"
+
 	"github.com/smarbltech/smartreg-monolith-go/parsers/template"
 )
 
@@ -47,15 +48,15 @@ func (n *ConcatExpressionNode) String() string {
 type ConditionalExpressionNode struct {
 	LogicalCondition    LogicalConditionNode
 	OutputExpression    ExpressionNode
-	ElseCondtionNode    *ConditionalExpressionNode
+	ElseConditionNode   *ConditionalExpressionNode
 	ElseConditionOutput ExpressionNode
 }
 
 func (*ConditionalExpressionNode) IsExpressionNode() {}
 
 func (n *ConditionalExpressionNode) String() string {
-	if n.ElseCondtionNode != nil {
-		return fmt.Sprintf("[ConditionalExpressionNode: if (%s) { %s } else %s]", n.LogicalCondition, n.OutputExpression, n.ElseCondtionNode)
+	if n.ElseConditionNode != nil {
+		return fmt.Sprintf("[ConditionalExpressionNode: if (%s) { %s } else %s]", n.LogicalCondition, n.OutputExpression, n.ElseConditionNode)
 	}
 	if n.ElseConditionOutput != nil {
 		return fmt.Sprintf("[ConditionalExpressionNode: if (%s) { %s } else { %s }]", n.LogicalCondition, n.OutputExpression, n.ElseConditionOutput)

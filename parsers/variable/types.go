@@ -5,12 +5,11 @@ import "fmt"
 type LiteralType string
 
 const (
-	DECIMAL   LiteralType = "DECIMAL"
-	NUMBER    LiteralType = "NUMBER"
-	STRING    LiteralType = "STRING"
-	DATE      LiteralType = "DATE"
-	TIMESTAMP LiteralType = "TIMESTAMP"
-	BOOLEAN   LiteralType = "BOOLEAN"
+	DECIMAL  LiteralType = "DECIMAL"
+	NUMBER   LiteralType = "NUMBER"
+	STRING   LiteralType = "STRING"
+	DATETIME LiteralType = "DATETIME"
+	BOOLEAN  LiteralType = "BOOLEAN"
 )
 
 func (l LiteralType) String() string {

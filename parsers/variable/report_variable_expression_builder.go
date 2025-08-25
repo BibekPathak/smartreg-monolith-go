@@ -222,7 +222,7 @@ func parseConditionalExpression(ctx variable.IConditionalExpressionContext) (*Co
 			if err != nil {
 				return nil, fmt.Errorf("could not parse else condition: %w", err)
 			}
-			n.ElseCondtionNode = elseConditionNode
+			n.ElseConditionNode = elseConditionNode
 		} else {
 			elseConditionOuput, err := parseExpressionNode(ctx.ElseExpression().GetOutput())
 			if err != nil {
@@ -358,7 +358,8 @@ func parseValueExpression(ctx variable.IValueExpressionContext) (ExpressionNode,
 				n.LiteralString = ctx.LiteralExpression().GetText()
 			} else {
 				n.LiteralType = STRING
-				n.LiteralString = strings.TrimSpace(ctx.LiteralExpression().GetText())[1:]
+				trimmedString := strings.TrimSpace(ctx.LiteralExpression().GetText())
+				n.LiteralString = trimmedString[1 : len(trimmedString)-2]
 			}
 		}
 
@@ -453,7 +454,7 @@ func parseFilterValuesContext(filterList []variable.IFilterValuesContext) []*tem
 
 			valueList := make([]string, len(f.FilterInColValue().GetFilterValueList()))
 			for i, s := range f.FilterInColValue().GetFilterValueList() {
-				valueList[i] = s.STRING().GetText()[1:]
+				valueList[i] = s.STRING().GetText()[1 : len(s.STRING().GetText())-2]
 			}
 			tf.ValueList = valueList
 		} else {
@@ -475,7 +476,7 @@ func parseDefaultValueContext(ctx variable.IDefaultValueContext) *template.Templ
 	dv := &template.TemplateDefaultValue{}
 
 	valString := strings.TrimSpace(ctx.GetValue().GetText())
-	dv.DefaultValue = valString[1:]
+	dv.DefaultValue = valString[1 : len(valString)-2]
 	if strings.EqualFold(ctx.GetDataType().GetText(), "int") {
 		dv.DataType = template.INTEGER
 	} else if strings.EqualFold(ctx.GetDataType().GetText(), "decimal") {
