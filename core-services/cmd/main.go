@@ -27,6 +27,7 @@ import (
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/logger"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/middleware"
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/services/user_service"
+	"github.com/smarbltech/smartreg-monolith-go/stomp/server"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 
@@ -108,5 +109,7 @@ func main() {
 	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	logger.Log.Info()
 
+	// engine.GET("/ws/notifications/info", func(ctx *gin.Context) { ctx.AbortWithStatus(200) })
+	engine.GET("/ws/notifications/*any", func(c *gin.Context) { c.Set("Access-Control-Allow-Origin", "*") }, server.StompHandler)
 	engine.Run(":8080")
 }

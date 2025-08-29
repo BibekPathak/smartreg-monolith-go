@@ -6,4 +6,5 @@ use (
 	./execution-engine
 	./parsers
 	./spark-connect-go
+	./stomp
 )
