@@ -7,4 +7,6 @@ use (
 	./parsers
 	./spark-connect-go
 	./stomp
+	./storage-service
+	./template-engine
 )

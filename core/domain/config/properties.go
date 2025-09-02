@@ -67,10 +67,11 @@ type Gcp struct {
 }
 
 type Services struct {
-	StorageService StorageService `mapstructure:"storageService"`
+	StorageService ServiceConnection `mapstructure:"storageService"`
+	CoreService    ServiceConnection `mapstructure:"coreService"`
 }
 
-type StorageService struct {
+type ServiceConnection struct {
 	Host string `mapstructure:"host"`
 	Port int    `mapstructure:"port"`
 }

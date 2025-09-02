@@ -8,7 +8,7 @@ storage:
   adapter: ${SMARTREG_STORAGE_ADAPTER:minio}
   localTempStorage: ${SMARTREG_TEMP_LOCAL_STORAGE:/tmpdata}
   minio:
-    serviceUrl: ${SMARTREG_MINIO_SERVICE_URL:http://minio}
+    serviceUrl: ${SMARTREG_MINIO_SERVICE_URL:http://localhost:59000}
     accessKey: ${SMARTREG_MINIO_ACCESS_KEY:smartreg}
     secretKey: ${SMARTREG_MINIO_SECRET_KEY:smartreg}
     dataBucketName: ${SMARTREG_MINIO_DATA_BUCKET_NAME:data}
@@ -34,8 +34,12 @@ storage:
     storageBucketName: ${SMARTREG_GCS_OBJECT_STORE:versionstore-test-smarbl}
 
 services:
+  coreServices:
+    host: ${SMARTREG_CORE_SERVICE_HOST:core-services}
+    port: ${SMARTREG_CORE_SERVICE_PORT:8080}
+
   storageService:
-    host: ${SMARTREG_STORAGE_SERVICE_HOST:storage-service}
+    host: ${SMARTREG_STORAGE_SERVICE_HOST:storage-services}
     port: ${SMARTREG_STORAGE_SERVICE_PORT:8092}
 
 database:
