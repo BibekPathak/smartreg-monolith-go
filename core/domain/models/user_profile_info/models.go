@@ -6,12 +6,13 @@ package user_profile_info
 
 import (
 	"github.com/jackc/pgx/v5/pgtype"
+	datetime_format "github.com/smarbltech/smartreg-monolith-go/core/pkg/datetime_format"
 )
 
 type UserProfileInfo struct {
 	UserID               int32
 	ProfileInfoTypeCd    string
 	UserProfileInfoValue pgtype.Text
-	CreatedTimestamp     pgtype.Timestamp
-	LastUpdTimestamp     pgtype.Timestamp
+	CreatedTimestamp     datetime_format.DateSpaceTime
+	LastUpdTimestamp     datetime_format.DateSpaceTime
 }

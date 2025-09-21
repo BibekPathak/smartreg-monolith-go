@@ -6,6 +6,7 @@ package business_solution
 
 import (
 	"github.com/jackc/pgx/v5/pgtype"
+	datetime_format "github.com/smarbltech/smartreg-monolith-go/core/pkg/datetime_format"
 )
 
 type BussSolnGroup struct {
@@ -14,8 +15,8 @@ type BussSolnGroup struct {
 	GroupDesc        pgtype.Text
 	GroupIcon        pgtype.Text
 	SolutionCd       string
-	CreatedTimestamp pgtype.Timestamp
-	LastUpdTimestamp pgtype.Timestamp
+	CreatedTimestamp datetime_format.DateSpaceTime
+	LastUpdTimestamp datetime_format.DateSpaceTime
 	ObjectUuid       pgtype.Text
 	DisplaySeq       pgtype.Int4
 }
@@ -27,8 +28,8 @@ type BussSolnSubGrp struct {
 	SubGroupIcon     pgtype.Text
 	GroupCd          string
 	SolutionCd       string
-	CreatedTimestamp pgtype.Timestamp
-	LastUpdTimestamp pgtype.Timestamp
+	CreatedTimestamp datetime_format.DateSpaceTime
+	LastUpdTimestamp datetime_format.DateSpaceTime
 	ObjectUuid       pgtype.Text
 	DisplaySeq       pgtype.Int4
 }
@@ -40,7 +41,7 @@ type BussSolution struct {
 	SolutionImage    pgtype.Text
 	SolutionStatus   string
 	DisplaySeq       int32
-	CreatedTimestamp pgtype.Timestamp
-	LastUpdTimestamp pgtype.Timestamp
+	CreatedTimestamp datetime_format.DateSpaceTime
+	LastUpdTimestamp datetime_format.DateSpaceTime
 	ObjectUuid       pgtype.Text
 }

@@ -6,16 +6,17 @@ package user_master
 
 import (
 	"github.com/jackc/pgx/v5/pgtype"
+	datetime_format "github.com/smarbltech/smartreg-monolith-go/core/pkg/datetime_format"
 )
 
 type UserMaster struct {
 	UserID             int32
 	UserEmail          pgtype.Text
 	UserPassword       string
-	CreatedTimestamp   pgtype.Timestamp
-	LastUpdTimestamp   pgtype.Timestamp
+	CreatedTimestamp   datetime_format.DateSpaceTime
+	LastUpdTimestamp   datetime_format.DateSpaceTime
 	IsActive           string
 	IsLdapUser         string
 	ObjectUuid         pgtype.Text
-	LastLoginTimestamp pgtype.Timestamp
+	LastLoginTimestamp datetime_format.DateSpaceTime
 }

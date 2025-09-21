@@ -1,4 +1,18 @@
 version: "2"
+overrides:
+  go:
+    rename:
+      report_variables: ReportVariable
+      report_data_object_xref: ReportDataObject
+      report_linked_xref: ReportLink
+    overrides:
+      - db_type: "pg_catalog.timestamp"
+        nullable: true
+        engine: "postgresql"
+        go_type:
+          import: "github.com/smarbltech/smartreg-monolith-go/core/pkg/datetime_format"
+          package: "datetime_format"
+          type: "DateSpaceTime"
 sql:
   - name: user_master
     engine: postgresql
@@ -28,4 +42,74 @@ sql:
       go:
         package: business_solution
         out: business_solution
+        sql_package: pgx/v5
+
+  - name: report
+    engine: postgresql
+    queries: schema/report/query.sql
+    schema: schema/report/schema.sql
+    gen:
+      go:
+        package: report
+        out: report
+        sql_package: pgx/v5
+
+  - name: report_template
+    engine: postgresql
+    queries: schema/report_template/query.sql
+    schema: schema/report_template/schema.sql
+    gen:
+      go:
+        package: report_template
+        out: report_template
+        sql_package: pgx/v5
+
+  - name: report_variable
+    engine: postgresql
+    queries: schema/report_variable/query.sql
+    schema: schema/report_variable/schema.sql
+    gen:
+      go:
+        package: report_variable
+        out: report_variable
+        sql_package: pgx/v5
+
+  - name: report_link
+    engine: postgresql
+    queries: schema/report_link/query.sql
+    schema: schema/report_link/schema.sql
+    gen:
+      go:
+        package: report_link
+        out: report_link
+        sql_package: pgx/v5
+
+  - name: report_data_object
+    engine: postgresql
+    queries: schema/report_data_object/query.sql
+    schema: schema/report_data_object/schema.sql
+    gen:
+      go:
+        package: report_data_object
+        out: report_data_object
+        sql_package: pgx/v5
+
+  - name: calendar
+    engine: postgresql
+    queries: schema/calendar/query.sql
+    schema: schema/calendar/schema.sql
+    gen:
+      go:
+        package: calendar
+        out: calendar
+        sql_package: pgx/v5
+
+  - name: user_input
+    engine: postgresql
+    queries: schema/user_input/query.sql
+    schema: schema/user_input/schema.sql
+    gen:
+      go:
+        package: user_input
+        out: user_input
         sql_package: pgx/v5
