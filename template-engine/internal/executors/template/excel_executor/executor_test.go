@@ -6,11 +6,13 @@ import (
 	"testing"
 
 	"github.com/smarbltech/smartreg-monolith-go/core/domain/engine/template"
+	"github.com/smarbltech/smartreg-monolith-go/core/domain/logger"
 	template_engine "github.com/smarbltech/smartreg-monolith-go/template-engine/internal/domain/engine/template"
 	excelexecutor "github.com/smarbltech/smartreg-monolith-go/template-engine/internal/executors/template/excel_executor"
 )
 
 func TestMain(m *testing.M) {
+	logger.Init("dev")
 	m.Run()
 }
 
@@ -101,12 +103,16 @@ func TestExcelExecutor_GenerateExcelTemplate(t *testing.T) {
 		t.Fatalf("Failed to decode JSON: %v", err)
 	}
 
-	err = excelexecutor.GenerateExcelTemplate(&excelexecutor.GenerateExcelTemplateArgs{
-		JobId:                   1,
+	args := &excelexecutor.GenerateExcelTemplateArgs{
+		JobId:                   5246,
 		ReportTemplateExecution: &reportExecution,
 		ExcelTemplateData:       &excelTemplateData,
-	})
+	}
+	err = excelexecutor.GenerateExcelTemplate(args)
 	if err != nil {
 		t.Fatalf("Failed to generate excel template: %v", err)
 	}
+
+	b, _ := json.Marshal(reportTemplateMap)
+	os.WriteFile("test.json", b, os.ModePerm)
 }
