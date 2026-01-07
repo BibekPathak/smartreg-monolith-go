@@ -5,7 +5,7 @@ use (
 	./core-services
 	./execution-engine
 	./parsers
-	./spark-connect-go
+	// ./spark-connect-go
 	./stomp
 	./storage-service
 	./template-engine

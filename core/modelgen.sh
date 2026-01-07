@@ -1,1 +1,1 @@
-sqlc generate -f domain/models/sqlc.yaml 
+sqlc generate -f sqlc.yaml 
